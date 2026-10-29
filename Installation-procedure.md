@@ -1,6 +1,6 @@
 ### Installation procedure
 
-# Some things about virtual machines
+Some things about virtual machines :
 
 - For VirtualBox , if you are using it, make sure the UEFI parameter in it is active, and that you are running the live disk image in x86_64 mode.
 - For HyprV, it is known to have issues, currently, I am unable to fix them.
@@ -12,7 +12,7 @@ Now that you have an iso and made sure the requirements of your machine are corr
 
 You must first flash it with either dd, or use a gui helper (Rufus, Impression, etc)...
 
-# About ventoy...
+About ventoy... :
 
 - Ventoy is known to have issues with Haliade's bootloader, even though it depends on your situation, Haliade may sometimes boot into the bootloader, or simply not boot at all, this is because ventoy does not support Haliade's primary bootloader, which is Limine.
 
