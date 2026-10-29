@@ -1,5 +1,3 @@
-### Installation procedure
-
 Some things about virtual machines :
 
 - For VirtualBox , if you are using it, make sure the UEFI parameter in it is active, and that you are running the live disk image in x86_64 mode.
@@ -18,6 +16,6 @@ About ventoy... :
 
 After you are done flashing the iso, your must reooot into  firmware, and select the drive in which the HaliadeSYS iso disk image is burned on, and then select it for boot override, If done correctly, you should see this :
 
-![alt](url)
+![Limine live boot menu](img/limine-live.jpg)
 
 The HaliadeSYS installation is very very easy, it'll take 2 seconds of your time
