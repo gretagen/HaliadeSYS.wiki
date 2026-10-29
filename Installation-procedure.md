@@ -41,8 +41,6 @@ Login as root, the password is "root"
 set up your keymap using loadkeys, if you use QWERTY, this step is not needed.
 If you are an experienced user, you may also notice that the shell is different, this shell is thesh (learn more at [link-placeholder])
 
-The installation of HaliadeSYS does
-
 ![Login](img/loadkeys.jpg)
 
 To partition our drives, we will use an command called cfdisk (learn more at https://en.wikipedia.org/wiki/Cfdisk)
