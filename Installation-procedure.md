@@ -90,7 +90,9 @@ so the command to install for me would be :
 
 Adapt these to your partitions, and then enter.
 WARNING :
+
 - (THIS WILL WIPE THE WHOLE DRIVE'S DATA, CHECK THE PARTITIONS.)
+
 As a failsafe, zstrappa will ask you if you want to bootstrap the system, type "y" and enter, zstrappa will then convert the root drive to BTRFS (see more at https://en.wikipedia.org/wiki/Btrfs) and the boot drive to FAT32 (see more at https://en.wikipedia.org/wiki/File_Allocation_Table#FAT32) you will then see a fountain of text that looks like this :
 
 ![zstrappa-fountain](img/zstrappa-fountain.jpg)
