@@ -28,7 +28,9 @@ The HaliadeSYS installation is very very easy, it'll take 2 seconds of your time
 (For beginners, this is likely the time you should turn back, if you have difficulty setting up or installing linux systems manually without a GUI, please do not proceed with the installation of this distribution, as you will mostly operate it using the terminal.)
 
 The HaliadeSYS installation is very easy, it'll take 2 seconds of your time, most likely...
-Fun thing to note : The installation of HaliadeSYS does not require an internet connection and can be done fully offline, the boostrapper saves everything you do in the live iso to the real system if you choose to install Haliade (Learn more below).
+Fun thing to note : 
+
+- The installation of HaliadeSYS does not require an internet connection and can be done fully offline, the boostrapper saves everything you do in the live iso to the real system if you choose to install Haliade (Learn more below).
 
 when booting into HaliadeSYS, it'll mount your live drive, display a little animation, and will start the OpenRC init system (see more at https://en.wikipedia.org/wiki/OpenRC)
 
@@ -41,18 +43,20 @@ Login as root, the password is "root"
 set up your keymap using loadkeys, if you use QWERTY, this step is not needed.
 If you are an experienced user, you may also notice that the shell is different, this shell is thesh (learn more at [link-placeholder])
 
-![Login](img/loadkeys.jpg)
+![loadkeys](img/loadkeys.jpg)
 
 To partition our drives, we will use an command called cfdisk (learn more at https://en.wikipedia.org/wiki/Cfdisk)
 This is the recommended partition tool, but you are free to use any partition tool you want.
 
 locate your drive with lsblk with the disk you want to install haliade on :
 
-![Login](img/lsblk.jpg)
+![lsblk](img/lsblk.jpg)
 
 In which the disk I want to install Haliade on is sda, which is located at /dev/sda
 typing "cfdisk" alone will default to sda, but depending on how many drives you have , sda is the live environment itself,
 so it is extremely important to locate which drive you want Haliade to be installed on.
+
+In some case, in partitions where an OS is already installed on, you do not need to create these 2 partitions, but only need to repartition or repurpose these drives.
 
 (You need to be EXTREMELY careful when manipuling ANY partition tool, one wrong use, and it might result into data loss!)
 
@@ -61,9 +65,39 @@ We will create 2 partitions,
 - The boot partition, being between 1 or 2 gb
 - The root partition, covering the full drive.
 
+Using the NEW button of cfdisk, I create these 2 partitions I have listed above 
+your result should be looking like this : 
 
+![Login](img/cfdisk-result.jpg)
 
-It should be looking like this
+Now WRITE your partitions, type "yes" when it asks you to write the partition table to disk, and then quit, the disks should sync, and your partitions should save, check lsblk again : .
 
+![lsblk-again](img/lsblk-again.jpg)
 
+Nice! our disks have been partitioned correctly!
+As we see here : 
+
+- sda1 is our boot device, which is 1.5 G
+- sda2 is our root device, which covers my whole drive.
+
+We are now ready to bootstrap and install the OS, this is done using the zstrappa command, syntax is :
+
+`zstrappa --uefi [root-device] [boot-device]`
+
+so the command to install for me would be : 
+
+![zstrappa-example](img/zstrappa-example.jpg)
+
+Adapt these to your partitions, and then enter.
+WARNING :
+- (THIS WILL WIPE THE WHOLE DRIVE'S DATA, CHECK THE PARTITIONS.)
+As a failsafe, zstrappa will ask you if you want to bootstrap the system, type "y" and enter, zstrappa will then convert the root drive to BTRFS (see more at https://en.wikipedia.org/wiki/Btrfs) and the boot drive to FAT32 (see more at https://en.wikipedia.org/wiki/File_Allocation_Table#FAT32) you will then see a fountain of text that looks like this :
+
+![zstrappa-fountain](img/zstrappa-fountain.jpg)
+
+relax, this is just zstrappa copying everything in the live to your partitions, including everything you may have possibly done inside the live iso is kept inside the installed system.
+
+when the bootstrapper is done, the fountain will stop, and will then add a boot entry to your firmware (so you can boot into the installed system), and it'll tell you to reboot, after reboot, you should see these : 
+
+![Limine live boot menu](img/limine-live.jpg)
 
