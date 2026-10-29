@@ -14,8 +14,21 @@ About ventoy... :
 
 - Ventoy is known to have issues with Haliade's bootloader, even though it depends on your situation, Haliade may sometimes boot into the bootloader, or simply not boot at all, this is because ventoy does not support Haliade's primary bootloader, which is Limine.
 
-After you are done flashing the iso, your must reooot into  firmware, and select the drive in which the HaliadeSYS iso disk image is burned on, and then select it for boot override, If done correctly, you should see this :
+After you are done flashing the iso, your must rebooot into  firmware, and select the drive in which the HaliadeSYS iso disk image is burned on, and then select it for boot override, If done correctly, you should see this :
 
 ![Limine live boot menu](img/limine-live.jpg)
 
-The HaliadeSYS installation is very very easy, it'll take 2 seconds of your time
+You should boot into the first option, which is HaliadeSYS live-env (because there is no other option)
+We will now proceed with the installation process.
+
+ ## Installing HaliadeSYS
+
+The HaliadeSYS installation is very very easy, it'll take 2 seconds of your time, most likely...
+
+when booting into HaliadeSYS, it'll mount your live drive, display a little animation, and will start the OpenRC init system (see more at https://en.wikipedia.org/wiki/OpenRC)
+
+If you have booted successfully, you should see a login like this :
+
+![Login](img/login.jpg)
+
+Login as root, the password is "root"
