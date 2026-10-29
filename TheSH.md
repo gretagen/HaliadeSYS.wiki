@@ -356,7 +356,7 @@ A preset is a named, plain theshrc file. Presets live in two places:
 | user     | `~/.config/thesh/presets/`       |
 | system   | `/etc/thesh/presets`             |
 
-### `presets` — list and apply
+### `presets` 
 
 Running `presets` interactively prints a numbered list (user presets first;
 a user preset shadows a system one of the same name) and lets you pick by
@@ -388,7 +388,7 @@ command just lists the names; with an argument it applies to the user rc.
 > prompt) can be cancelled with ESC, Ctrl+C or Ctrl+D** — the pick is
 > discarded and nothing is written.
 
-### `savepreset` — export your current config
+### `savepreset` 
 
 Serializes the effective config — options, colors/opacity, aliases and key
 bindings — as a preset file:
