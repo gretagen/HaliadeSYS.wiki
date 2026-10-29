@@ -28,6 +28,7 @@ The HaliadeSYS installation is very very easy, it'll take 2 seconds of your time
 (For beginners, this is likely the time you should turn back, if you have difficulty setting up or installing linux systems manually without a GUI, please do not proceed with the installation of this distribution, as you will mostly operate it using the terminal.)
 
 The HaliadeSYS installation is very easy, it'll take 2 seconds of your time, most likely...
+
 Fun thing to note : 
 
 - The installation of HaliadeSYS does not require an internet connection and can be done fully offline, the boostrapper saves everything you do in the live iso to the real system if you choose to install Haliade (Learn more below).
