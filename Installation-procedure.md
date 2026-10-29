@@ -100,7 +100,20 @@ As a failsafe, zstrappa will ask you if you want to bootstrap the system, type "
 
 relax, this is just zstrappa copying everything in the live to your partitions, including everything you may have possibly done inside the live iso is kept inside the installed system.
 
-when the bootstrapper is done, the fountain will stop, and will then add a boot entry to your firmware (so you can boot into the installed system), and it'll tell you to reboot, after reboot, you should see these : 
+when the bootstrapper is done, the fountain will stop, and will then add a boot entry to your firmware (so you can boot into the installed system), and it'll tell you to reboot, after reboot, you should see this : 
 
-![Limine live boot menu](img/limine-live.jpg)
+![Limine boot menu after install](img/limine-installed.jpg)
 
+You will see 2 entries : 
+The normal entry
+and the "Generations" entry (see more at [link-placeholder]
+
+And you have now finished installing Haliade!
+booting into the live, you will notice there's no longer a boot animation, and that OpenRC will start immediately with the login directly.
+If you haven't changed the password, login is root, and password is root, as always.
+
+## Post-install
+
+Now that you've installed it, you must learn how to use the OS before we proceed to set up, you'll first learn thesh, the package manager, and finally the nacelle, these is the 3 things you need to learn to survive using HaliadeSYS.
+
+If you want, you'll then learn the other features.
