@@ -9,6 +9,10 @@ It was made for the user to be productive in a terminal, and allows the followin
 - Typo detection
 - Terminal Multiplexing
 
+To note : 
+
+- For scripts, it is recommended to invoke bash instead of thesh or sh, as thesh does not support that much syntax for executable scripts.
+
 ## Configuring thesh
 
 Thesh can be configured at these locations :
@@ -429,7 +433,6 @@ the exact prompt, aliases and bindings.
 ## Run modes
 
 ```sh
-build/release/thesh            # interactive REPL
 thesh -c 'ls -la'              # execute a single command
 thesh script.sh                # run a file non-interactively
 echo 'ls' | thesh              # read from stdin (no prompt)
