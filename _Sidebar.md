@@ -12,6 +12,6 @@
 - [[Chronos and Generations]]
 
 # Other features
-- [[Subspaces]]
+- [[Subspaces and Merging]]
 
 
