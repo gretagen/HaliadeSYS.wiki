@@ -2,6 +2,8 @@
 
 # Welcome
 - [[Home]]
+- [[Preface]]
+- [[Introduction]]
 
 # Installation and setup
 - [[Acquiring HaliadeSYS]]
