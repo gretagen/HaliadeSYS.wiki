@@ -1,4 +1,4 @@
-<img src="img/zeta.gif" alt="ZETA footage" width="1000">
+<img src="img/ZETA.png" alt="ZETA in action" width="1000">
 
 The Zenith Energy Turbine Archiver (AKA : "ZETA") is the primary (and only) package management system of HaliadeSYS.
 As a package manager, it handles providing, and deletion of all packages, which we call "constructs".
