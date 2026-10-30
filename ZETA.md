@@ -111,7 +111,3 @@ return {
 ```
 
 
-## Writing packages
-
-To write a ZETA package, you need these 2 tools : ```zeta-cli``` and ```zeta-makepkg```
-You can get them via providing yourself
