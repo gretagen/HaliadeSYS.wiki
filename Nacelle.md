@@ -276,9 +276,98 @@ So yes, I'll say it again : it allows you to copy your dotfiles and share them o
 - Result after sync on throwaway's machine
 <img src="img/nacelle-house-example-2.png" alt="the same dotfiles applied on another machine after a sync" width="1000">
 
-As you can see, throwaway has Gretagen's house and exact setup, but how? Simple : the whole setup is one file, and `nacelle spin house` lays it down. Here's how you write one.
+As you can see, throwaway has Gretagen's house and exact setup, but how? Simple : the whole setup is one file, and `nacelle spin house` lays it down. Here's how you write one :
 
-## Keys of the house nacelle
+```lua
+local userhome = "/home/alice" 
+-- local home, to save in specific user directories.
+-- this is useful so that you do not have to hardcode dirs, and is also easier for sharing houses accross users without needing much manipulation.
+
+return {
+
+  -- Any configuration file goes here.
+  --   key   = absolute file path
+  --   value = exact content to write
+  -- Writes are skipped when the file already matches.
+  -- Files removed from this list are left alone (not deleted).
+
+  edit = {
+    -- Example: Xorg system wide keyboard config
+
+    -- ["/etc/X11/xorg.conf.d/00-keyboard.conf"] = [[
+    -- Section "InputClass"
+    --   Identifier "keyboard-all"
+    --   Driver "evdev"
+    --   MatchIsKeyboard "on"
+    --   Option "XkbLayout" "us"
+    -- EndSection
+    -- ]],
+
+    -- Another example : creating text file for Alice
+
+    -- ["".. userhome .."/hello.txt"] = [[
+    -- Hi there! succesfully created declared file!
+    --  ]],
+  },
+
+  script = {
+     -- Example: Script that allows you to track CPU temperature
+
+     -- ["/etc/scripts/temperature.sh"] = [[
+     -- #!/bin/bash
+     --
+     -- while true; do
+     --     timestamp=$(date "+%Y-%m-%d %H:%M:%S")
+     --
+     --     if [ -f /sys/class/thermal/thermal_zone0/temp ]; then
+     --         temp_milli=$(cat /sys/class/thermal/thermal_zone0/temp)
+     --         temp_c=$(awk "BEGIN {print $temp_milli / 1000}")
+     --         echo "[$timestamp] Temperature: ${temp_c}°C"
+     --     elif command -v sensors &> /dev/null; then
+     --         sensors | grep -E "Core 0|Package id 0|CPU Temp"
+     --         echo "[$timestamp]"
+     --     else
+     --         echo "[$timestamp] Error: No thermal zones or sensors found."
+     --         exit 1
+     --     fi
+     --
+     --     sleep 2
+     -- done
+     -- ]],
+  },
+
+  media = {
+    -- Example : Downloading a wind turbine image to destination /home/alice/downloads
+
+    -- Directory target: saves the file under its original filename
+    -- ["" .. userhome .. "/Downloads/"] = "https://futurewind.nl/futurewind/wp-content/uploads/2019/03/cam5-kleein.jpg",
+  },
+
+  command = {
+    --   string             = the command; runs on every synchronize
+    --   {cmd=, wd=, ...}   = record form;
+
+    -- wd = working directory to run in
+    -- cmd = the command in itself
+
+    -- To avoid re-running each time, add a guard:
+    --   creates = "/path"     skip when the path already exists
+    --   check   = "<cmd>"     skip when this command exits 0
+
+    -- Example: cloning a repository (runs once, thanks to "creates")
+
+    -- { cmd = "git clone https://github.com/gretagen/house-handlers",
+    --   wd = "/home/alice",
+    --   creates = "/home/alice/house-handlers" },
+
+    -- Example: unconditional command
+
+    -- "echo hello",
+  },
+}
+```
+
+### Keys of the house nacelle
 
 A house only declares four things :
 
