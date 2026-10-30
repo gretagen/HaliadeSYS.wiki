@@ -1,4 +1,4 @@
-<img src="img/banner/haliade8.gif" alt="Haliade logo figure 8" width="100">
+<img src="img/banner/haliade8.gif" alt="Haliade logo figure 8" width="800">
 
 # Welcome
 - [[Home]]
