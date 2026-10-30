@@ -62,7 +62,7 @@ A lone `$` or an unknown `$TOKEN` renders literally, so `fee $10 + $TAX` shows `
 
 | Key               | Default | Meaning                       |
 |-------------------|---------|-------------------------------|
-| `looks` / `layout`| —       | prompt template (see above)   |
+| `looks` / `layout`|       | prompt template (see above)   |
 | `rightwallstyle`  | `[`     | right wall glyph              |
 | `leftwallstyle`   | `]`     | left wall glyph               |
 | `seperatorstyle`  | `\|`    | separator glyph (sic: `SEPERATOR`) |
@@ -114,7 +114,7 @@ Every colorable prompt element accepts an opacity percentage:
 Values are percentages written with or without `%`, quoted or bare
 (`'100%'`, `65`, `'50%'`). At 100% the element uses its plain ANSI color. Below
 100% the color is blended toward black (the assumed dark default background)
-and emitted as a 256-color code — so `guesser-opacity = '65%'` renders a
+and emitted as a 256-color code, so `guesser-opacity = '65%'` renders a
 faded ghost. Opacity only has an effect on a colored element (it needs
 `…-color` to work with; `default` at <100% renders as no color).
 
@@ -132,14 +132,14 @@ guesser-opacity = '65%'
 | Key        | Default    | Values                                                    |
 |------------|----------- |-----------------------------------------------------------|
 | `typing`   | `hybrid`   | `hybrid` folds command names case-insensitively; `lowercase` is case-sensitive |
-| `guesser`  | `yes`      | `yes`/`no` — ghost suggestions on or off                  |
+| `guesser`  | `yes`      | `yes`/`no`: ghost suggestions on or off                  |
 | `corrector`| `passive`  | `passive` prints "Did you mean …?"; `active` auto-runs the fix; `consent` prompts `[y/N]`; `inactive` suppresses suggestions |
-| `autoreload`| `yes`     | `yes`/`no` — re-source rc files automatically when they change on disk |
-| `history`  | `yes`      | `yes`/`no` — record new commands and save them on exit |
-| `historylimit` | `500`  | any number — max commands kept in history (oldest are trimmed; `0` disables) |
-| `animation` | `none`   | `none`/`matrix`/`newcomer`/`placement`/`spinner` — how typed characters appear (see below) |
-| `multiplexer` | `yes` | `yes`/`no` — allow splitting; setting `no` tears down an active mux |
-| `multiplexer-window-limit` | `inf` | `inf` or a number — max panes in one terminal |
+| `autoreload`| `yes`     | `yes`/`no`: re-source rc files automatically when they change on disk |
+| `history`  | `yes`      | `yes`/`no`: record new commands and save them on exit |
+| `historylimit` | `500`  | any number: max commands kept in history (oldest are trimmed; `0` disables) |
+| `animation` | `none`   | `none`/`matrix`/`newcomer`/`placement`/`spinner`: how typed characters appear (see below) |
+| `multiplexer` | `yes` | `yes`/`no`: allow splitting; setting `no` tears down an active mux |
+| `multiplexer-window-limit` | `inf` | `inf` or a number: max panes in one terminal |
 | `multiplexer-style` | `crosshair` | separator style (`crosshair` = tmux look) |
 | `movespeed` | `1`      | letters the cursor advances per Left/Right press (`1..100`) |
 | `scrollspeed` | `1`    | history entries traversed per Up/Down press (`1..100`) |
@@ -147,7 +147,7 @@ guesser-opacity = '65%'
 
 Typed-character animations are purely cosmetic and **never block input**: the
 letter is committed to the line the instant the key is pressed, so typing fast
-simply cuts the animation short — nothing is lost and the command runs even
+simply cuts the animation short. Nothing is lost and the command runs even
 while a frame is still on screen.
 
 | Style        | Effect                                                            |
@@ -164,7 +164,7 @@ animation = spinner
 
 ### Movement speed
 
-Cursor movement runs at your terminal's key-repeat rate — every press of an
+Cursor movement runs at your terminal's key-repeat rate: every press of an
 arrow counts, one for one. `movespeed` and `scrollspeed` set the base step
 per press (letters for Left/Right, history entries for Up/Down), and
 `amplify` adds a hold-to-boost: keep the same arrow held and each repeat
@@ -179,13 +179,13 @@ amplify = 2        # held arrows advance twice as fast (no = off)
 
 ### Multiplexer
 
-thesh has a built-in tiling multiplexer — no server, no sockets. The
+thesh has a built-in tiling multiplexer: no server, no sockets. The
 first split **forks**: your current shell keeps running as pane #1 on
 its own pty (same typed line, aliases, cwd, history), while the parent
 process becomes a pure router that never prompts again; each new pane
 runs a fresh thesh on its own pty. Panes are separated the way tmux
-does it — thin `│`/`─` lines with `┬` `┴` `├` `┤` `┼` at the
-junctions, nothing drawn on the terminal edges — and the focused
+does it: thin `│`/`─` lines with `┬` `┴` `├` `┤` `┼` at the
+junctions, nothing drawn on the terminal edges, and the focused
 pane's separators glow in the active colour.
 
 | Command | Effect |
@@ -194,17 +194,17 @@ pane's separators glow in the active colour.
 | `split-window-horizontal [N]` | stacked split, `N` percent |
 | `close-pane` | close the focused pane (tmux kill-pane); closing the last pane leaves the multiplexer |
 | `kill-curent-window` | alias of `close-pane` (`kill-current-window` also accepted) |
-| `kill-all-windows` | kill every pane — emptying the multiplexer hands you a fresh plain shell on the real terminal |
+| `kill-all-windows` | kill every pane. Emptying the multiplexer hands you a fresh plain shell on the real terminal |
 | `move-to-right/left/up/down-window` | move focus to that pane |
 | `focus-left/right/up/down/next/prev` | move focus between panes |
 | `panes` | list every pane's size and position, marking the focused one |
 
-They work typed at the prompt **and** as bind actions — a bound split
+They work typed at the prompt **and** as bind actions: a bound split
 acts on the focused pane, a typed one splits the pane you type in (so
 running it inside a pane starts that pane's own nested multiplexer).
 Mux verbs (`split-*`, `kill-*`, `move-*`, `focus-*`, `panes`) always
 run in the router; **every other bind is forwarded to the focused pane
-and runs there** — a shortcut like `CTRL + E = exec('micro …')`
+and runs there**: a shortcut like `CTRL + E = exec('micro …')`
 pressed in a child pane opens the program *in that pane*, with its
 cwd and aliases:
 
@@ -220,33 +220,33 @@ bind = ALT + D-ARROW = move-to-down-window
 ```
 
 * **Navigation:** `Ctrl + arrows` moves between panes out of the box (or
-  bind arrows as above — `L-ARROW`/`R-ARROW`/`U-ARROW`/`D-ARROW` are key
+  bind arrows as above: `L-ARROW`/`R-ARROW`/`U-ARROW`/`D-ARROW` are key
   names). With a single pane nothing changes: Ctrl+arrows keep
   word-jumping there, and Alt+arrows word-jump everywhere.
   **On a Linux console (VT)** the keymap strips the modifiers off arrow
-  keys and captures Alt+Left/Right for VT switching — arrows simply
+  keys and captures Alt+Left/Right for VT switching. Arrows simply
   can't carry chords there. Bind letter chords instead, they always
   arrive: `bind = CTRL + P = focus-prev` / `bind = CTRL + N = focus-next`.
-  (A console has no mouse reporting either — pane clicking works in
+  (A console has no mouse reporting either; pane clicking works in
   terminal emulators only.)
 * **Settings:** `multiplexer = 'no'` disables splitting (and tears down
   an active mux live), `multiplexer-window-limit = 'inf'|N` caps the
   pane count, `multiplexer-style = 'crosshair'` is the separator look.
 * **Colors:** `multiplexer-active-color` (default blue) paints the
   separators touching the pane you're typing in; `multiplexer-inactive-color`
-  (default terminal fg) the rest — it's always obvious where your
+  (default terminal fg) the rest. It's always obvious where your
   keystrokes go.
 * **Scrollback:** every pane keeps the last 1000 lines; `PgUp`/`PgDn`
-  scroll whichever pane is focused — selected or not — and they keep
+  scroll whichever pane is focused, selected or not, and they keep
   working while an editor or `htop` runs in it; any other key returns
   to live.
 * **Mouse:** the pointer works on the pane it is over and **never
-  changes focus** — you move between panes with the move binds only
+  changes focus**: you move between panes with the move binds only
   (`Ctrl`+arrows or your bound keys). The wheel scrolls whichever pane
   it is over; a click is forwarded to that pane's program (htop, an
   editor, …) **translated to pane-relative coordinates**, and only if
   that program asked for mouse tracking (`?1000/?1002/?1003` is
-  tracked per pane, like tmux) — clicks on a divider, on scrollback,
+  tracked per pane, like tmux). Clicks on a divider, on scrollback,
   or when the program never requested mouse are ignored. Mouse
   reporting is enabled only while the mux runs, and is re-asserted
   after a program exits or the terminal resizes. Clicks and
@@ -263,7 +263,7 @@ bind = ALT + D-ARROW = move-to-down-window
   addressing, alternate screen, colors, scroll regions) and repaints
   only its rectangle; resizing the terminal re-lays every pane out and
   resizes the children. **Your binds keep working while a program
-  runs** — split, kill, move focus without leaving htop first — and
+  runs**: split, kill, move focus without leaving htop first, and
   the caret re-lays out with the window (no keypress needed). A
   prompt following program output without a newline keeps that tail
   instead of overwriting it.
@@ -289,9 +289,9 @@ bind = ALT + F5 = exec('reload')
 ```
 
 > **Shared bytes:** `CTRL + M` / `CTRL + J` *are* Enter (`0x0D` / `0x0A`)
-> and `CTRL + H` *is* Backspace (`0x08`) — no terminal can tell those
+> and `CTRL + H` *is* Backspace (`0x08`): no terminal can tell those
 > combos apart from the plain key (and terminals disagree on which byte
-> Backspace sends: `0x7f` directly, `^H` through tmux — thesh accepts
+> Backspace sends: `0x7f` directly, `^H` through tmux; thesh accepts
 > both). Binds for these bytes therefore fire **only when the line is
 > empty**, where Enter/Backspace do nothing anyway: while there's text on
 > the line, submit and delete always win. So `bind = CTRL + M =
@@ -299,43 +299,43 @@ bind = ALT + F5 = exec('reload')
 > Enter key. Every other key is fair game (including `CTRL + C`, if you
 > really want to bind `close` to it).
 
-* **Modifiers** — `CTRL`, `ALT`, `SUPER` (the Windows/Super key; `WIN`,
+* **Modifiers**: `CTRL`, `ALT`, `SUPER` (the Windows/Super key; `WIN`,
   `WINDOWS`, `META` are also accepted) and `SHIFT`, joined with `+`. Keys are
   a single letter, digit or symbol (case-insensitive), or a name: `ENTER TAB
   SPACE BACKSPACE DELETE UP DOWN LEFT RIGHT HOME END PGUP PGDN ESC F1` through
-  `F24` — arrows may also be spelled `L-ARROW`/`R-ARROW`/`U-ARROW`/`D-ARROW`.
-  A modifier is optional — `bind = F11 = …` binds the plain function
+  `F24`; arrows may also be spelled `L-ARROW`/`R-ARROW`/`U-ARROW`/`D-ARROW`.
+  A modifier is optional: `bind = F11 = …` binds the plain function
   key. Terminals report Super/Meta combinations as CSI modifiers (9–16 or
   33–40), which the shell decodes to `SUPER`, so `SUPER + UP` works with the
   arrow keys.
-* **Shift** — `SHIFT + …` binds fire for any key the terminal reports with an
+* **Shift**: `SHIFT + …` binds fire for any key the terminal reports with an
   xterm modifier param: arrows, `HOME`/`END`, `PGUP`/`PGDN`, `F1`–`F24`, plus
   Tab via `CSI Z` (`SHIFT + TAB`). Combos work too (`CTRL + SHIFT + LEFT`).
   When no `SHIFT` bind exists for a key, the shifted press falls back to that
-  key's plain bind — so `SUPER + UP` still fires on Super+Shift+Up. What
+  key's plain bind, so `SUPER + UP` still fires on Super+Shift+Up. What
   *can't* carry a shift bind: plain letters/digits/symbols and `SHIFT + ENTER`
-  (terminals send a capital or Enter as a plain byte with no shift bit — the
-  shell warns and rejects `SHIFT + A` style lines).
+  (terminals send a capital or Enter as a plain byte with no shift bit.
+  The shell warns and rejects `SHIFT + A` style lines).
 * **Actions**:
-  * `exec('cmd')` — run `cmd` (useful for shortcuts to interactive tools).
-  * `ask(label)` — after `exec(...)`: prompt `label : ` on its own line, then
+  * `exec('cmd')`: run `cmd` (useful for shortcuts to interactive tools).
+  * `ask(label)`: after `exec(...)`, prompt `label : ` on its own line, then
     append the typed text to the command. `bind = ALT + M = "exec('micro') ask(path?)"`
     prompts `path? : `, and answering `/etc/theshrc` runs `micro /etc/theshrc`.
     **ESC, Ctrl+C or Ctrl+D cancels the prompt** without running the command.
-  * `copy` — copy the current line (shell clipboard + best-effort OSC 52 to the
-    terminal's clipboard). `paste` — insert the last copied text at the cursor.
-  * `close` — exit the shell.
+  * `copy`: copy the current line (shell clipboard + best-effort OSC 52 to the
+    terminal's clipboard). `paste`: insert the last copied text at the cursor.
+  * `close`: exit the shell.
 * Bindings are looked up **before** the built-in key handling, so a bound key
   replaces that key's default action (e.g. binding `CTRL + C` overrides the
   cancel-line key). Unbound keys keep their defaults. Comments can be removed
-  and the same binding redefined later — the last definition wins.
+  and the same binding redefined later. The last definition wins.
 
 Example bindings and the `ask` flow are included in `theshrc.sample`.
 
 ### Auto-reload
 
 The interactive shell watches the rc files it loaded at startup (`/etc/theshrc`,
-then the user rc). When one of them changes on disk — mtime or size — the shell
+then the user rc). When one of them changes on disk (mtime or size), the shell
 re-sources it quietly and the new settings take effect on the **next prompt**,
 with no restart needed:
 
@@ -383,19 +383,19 @@ make this shell default for...?
 ```
 
 The chosen preset is copied over `/etc/theshrc` and/or `~/.theshrc` and the
-existing shell re-sources it immediately — the new prompt, aliases and key
+existing shell re-sources it immediately: the new prompt, aliases and key
 bindings are active on the very next prompt. `presets NAME` applies a preset
 directly without the menu. Non-interactively (e.g. `thesh -c 'presets'`) the
 command just lists the names; with an argument it applies to the user rc.
 
 > **Every prompt in `presets` and `savepreset` (and the `ask(...)` bind
-> prompt) can be cancelled with ESC, Ctrl+C or Ctrl+D** — the pick is
+> prompt) can be cancelled with ESC, Ctrl+C or Ctrl+D**: the pick is
 > discarded and nothing is written.
 
 ### `savepreset` 
 
-Serializes the effective config — options, colors/opacity, aliases and key
-bindings — as a preset file:
+Serializes the effective config (options, colors/opacity, aliases and key
+bindings) as a preset file:
 
 ```
 save preset at? :
