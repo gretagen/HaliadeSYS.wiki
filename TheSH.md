@@ -13,7 +13,7 @@ To note :
 
 - For scripts, it is recommended to invoke bash instead of thesh or sh, as thesh does not support that much syntax for executable scripts.
 
-## Configuring thesh
+## Configuring TheSH
 
 Thesh can be configured at these locations :
  

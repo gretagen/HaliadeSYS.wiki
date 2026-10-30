@@ -94,7 +94,7 @@ ZETA_ROOT=/home/alice/haliade-root zeta -Reprovide dell-thrower --pass --isolate
 ZETA_JOBS=1 ZETA_VERBOSE=1 zeta -provide firefox
 ```
 
-## Configure ZETA.
+## Configuring ZETA
 
 ZETA can also be configured at /etc/zeta/configuration.lua
 as you mighht've guessed it, ZETA is configured in Lua.
@@ -111,4 +111,4 @@ return {
 ```
 
 
-## Writing packages.
+## Writing packages
