@@ -42,7 +42,7 @@ If you have booted successfully, you should see a login like this :
 Login as root, the password is "root"
 
 set up your keymap using loadkeys, if you use QWERTY, this step is not needed.
-If you are an experienced user, you may also notice that the shell is different, this shell is thesh (learn more at [link-placeholder])
+If you are an experienced user, you may also notice that the shell is different, this shell is thesh (learn more at https://github.com/gretagen/HaliadeSYS/wiki/TheSH)
 
 ![loadkeys](img/loadkeys.jpg)
 
@@ -106,7 +106,7 @@ when the bootstrapper is done, the fountain will stop, and will then add a boot 
 
 You will see 2 entries : 
 The normal entry
-and the "Generations" entry (see more at [link-placeholder]
+and the "Generations" entry (see more at https://github.com/gretagen/HaliadeSYS/wiki/Chronos-and-Generations)
 
 And you have now finished installing Haliade!
 booting into the live, you will notice there's no longer a boot animation, and that OpenRC will start immediately with the login directly.
