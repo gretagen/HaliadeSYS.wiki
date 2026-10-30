@@ -5,7 +5,7 @@
 
 # Installation and setup
 - [[Acquiring HaliadeSYS]]
-- [[Install Setup]]
+- [[Installation Process]]
 
 # Important stuff
 - [[TheSH]]
