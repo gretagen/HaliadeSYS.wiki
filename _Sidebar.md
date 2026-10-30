@@ -2,8 +2,6 @@
 
 # Welcome
 - [[Home]]
-- [[Preface]]
-- [[Introduction]]
 - [[QNA]]
 
 # Installation and setup
