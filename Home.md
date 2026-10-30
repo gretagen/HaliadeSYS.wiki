@@ -1,4 +1,4 @@
-<img src="img/banner/welcome.png" alt="welcome" width="800">
+<img src="img/banner/welcome.png" alt="welcome" width="1000">
 
 ## Welcome to the wiki of HaliadeSYS.
 
