@@ -88,7 +88,7 @@ ZETA_VERBOSE         Verbose output (1 or true to enable)          (default: fal
 ZETA_RESERVE         Isolated package store location               (default: $ZETA_ROOT/zeta/reserve)
 ZETA_JOBS            Packages provided at the same time (or "nproc")  (default: 1)
 ```
-
+Example :
 ```sh
 ZETA_ROOT=/home/alice/haliade-root zeta -Reprovide dell-thrower --pass --isolate
 ZETA_JOBS=1 ZETA_VERBOSE=1 zeta -provide firefox
@@ -106,9 +106,12 @@ return {
   root = "/", -- where zeta installs packages at (overriden if isolated)
   verbose = false, -- verbosity
   quotes = true, -- sarcastic quotes
-  jobs = nproc, -- how many cores I used (parallel providence)
+  jobs = nproc, -- how many cores used (parallel providence)
  }
 ```
 
 
 ## Writing packages
+
+To write a ZETA package, you need these 2 tools : ```zeta-cli``` and ```zeta-makepkg```
+You can get them via providing yourself
