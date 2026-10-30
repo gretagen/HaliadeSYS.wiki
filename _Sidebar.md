@@ -4,6 +4,7 @@
 - [[Home]]
 - [[Preface]]
 - [[Introduction]]
+- [[QNA]]
 
 # Installation and setup
 - [[Acquiring HaliadeSYS]]
