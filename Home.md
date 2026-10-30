@@ -2,7 +2,7 @@
 
 ## Welcome to the wiki of HaliadeSYS.
 
-Since this is not a distribution like the others, I believe that it should be fully documented and explained as much as possible for others to understand it. AI usage for documentation has been getting common for big projects, but we believe that only a human can explain something as complex as this in a good way, so most of this documentation has been written and re-read by a human.
+Since this is not a distribution like the others, I believe that it should be fully documented and explained as much as possible for others to understand it. AI usage for documentation has been getting common for big projects, but we believe that only a human can explain something as complex as this in a good way, and that a project is truly yours if you can explain it yourself, so most of this documentation has been written and re-read by a human.
 
 Like I said, HaliadeSYS is not a distribution like some of the other mainstream ones you may have used, so here's what you'll learn :
 
