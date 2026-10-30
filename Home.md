@@ -1,3 +1,4 @@
+<img src="img/banner/welcome.png" alt="welcome" width="800">
 ## Welcome to the wiki of HaliadeSYS.
 
 Since this is not a distribution like the others, I believe that it should be fully documented and explained as much as possible for others to understand it. AI usage for documentation has been getting common for big projects, but we believe that only a human can explain something as complex as this in a good way, so most of this documentation has been written and re-read by a human.
