@@ -1,3 +1,5 @@
+![Limine Generations subsection](img/limine-subsection.jpg)
+
 Chronos is the generation manager of HaliadeSYS.
 
 Generations are snapshots of your system, they allow you to rollback to a previous state of your system in case you believe you have lost something important, or if a component is misbehaving.
