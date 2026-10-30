@@ -1,17 +1,17 @@
-### Welcome
+# Welcome
 - [[Home]]
 
-### Installation and setup
+# Installation and setup
 - [[Acquiring HaliadeSYS]]
 - [[Install Setup]]
 
-### Important stuff
+# Important stuff
 - [[TheSH]]
 - [[ZETA]]
 - [[Nacelle]]
-- [[Chronos | Generations]]
+- [[Chronos and Generations]]
 
-### Other features
+# Other features
 - [[Subspaces]]
 
 
