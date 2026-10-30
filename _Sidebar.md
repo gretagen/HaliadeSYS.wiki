@@ -12,8 +12,10 @@
 - [[ZETA]]
 - [[Nacelle]]
 - [[Chronos and Generations]]
+- [[Kernel updating]]
 
 # Other features
 - [[Subspaces and Merging]]
+- [[Init swapping]]
 
 
