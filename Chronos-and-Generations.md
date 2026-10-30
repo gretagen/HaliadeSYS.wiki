@@ -1,0 +1,1 @@
+Chronos is the generation manager of HaliadeSYS.
