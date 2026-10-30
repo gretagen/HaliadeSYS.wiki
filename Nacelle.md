@@ -294,53 +294,53 @@ return {
   edit = {
     -- Example: Xorg system wide keyboard config
 
-    -- ["/etc/X11/xorg.conf.d/00-keyboard.conf"] = [[
-    -- Section "InputClass"
-    --   Identifier "keyboard-all"
-    --   Driver "evdev"
-    --   MatchIsKeyboard "on"
-    --   Option "XkbLayout" "us"
-    -- EndSection
-    -- ]],
+     ["/etc/X11/xorg.conf.d/00-keyboard.conf"] = [[
+     Section "InputClass"
+       Identifier "keyboard-all"
+       Driver "evdev"
+       MatchIsKeyboard "on"
+       Option "XkbLayout" "us"
+     EndSection
+     ]],
 
     -- Another example : creating text file for Alice
 
-    -- ["".. userhome .."/hello.txt"] = [[
-    -- Hi there! succesfully created declared file!
-    --  ]],
+    ["".. userhome .."/hello.txt"] = [[
+     Hi there! succesfully created declared file!
+      ]],
   },
 
   script = {
      -- Example: Script that allows you to track CPU temperature
 
-     -- ["/etc/scripts/temperature.sh"] = [[
-     -- #!/bin/bash
-     --
-     -- while true; do
-     --     timestamp=$(date "+%Y-%m-%d %H:%M:%S")
-     --
-     --     if [ -f /sys/class/thermal/thermal_zone0/temp ]; then
-     --         temp_milli=$(cat /sys/class/thermal/thermal_zone0/temp)
-     --         temp_c=$(awk "BEGIN {print $temp_milli / 1000}")
-     --         echo "[$timestamp] Temperature: ${temp_c}°C"
-     --     elif command -v sensors &> /dev/null; then
-     --         sensors | grep -E "Core 0|Package id 0|CPU Temp"
-     --         echo "[$timestamp]"
-     --     else
-     --         echo "[$timestamp] Error: No thermal zones or sensors found."
-     --         exit 1
-     --     fi
-     --
-     --     sleep 2
-     -- done
-     -- ]],
+      ["/etc/scripts/temperature.sh"] = [[
+      #!/bin/bash
+     
+      while true; do
+          timestamp=$(date "+%Y-%m-%d %H:%M:%S")
+     
+          if [ -f /sys/class/thermal/thermal_zone0/temp ]; then
+              temp_milli=$(cat /sys/class/thermal/thermal_zone0/temp)
+              temp_c=$(awk "BEGIN {print $temp_milli / 1000}")
+              echo "[$timestamp] Temperature: ${temp_c}°C"
+          elif command -v sensors &> /dev/null; then
+              sensors | grep -E "Core 0|Package id 0|CPU Temp"
+              echo "[$timestamp]"
+          else
+              echo "[$timestamp] Error: No thermal zones or sensors found."
+              exit 1
+          fi
+     
+          sleep 2
+      done
+      ]],
   },
 
   media = {
     -- Example : Downloading a wind turbine image to destination /home/alice/downloads
 
     -- Directory target: saves the file under its original filename
-    -- ["" .. userhome .. "/Downloads/"] = "https://futurewind.nl/futurewind/wp-content/uploads/2019/03/cam5-kleein.jpg",
+    ["" .. userhome .. "/Downloads/"] = "https://futurewind.nl/futurewind/wp-content/uploads/2019/03/cam5-kleein.jpg",
   },
 
   command = {
@@ -356,20 +356,20 @@ return {
 
     -- Example: cloning a repository (runs once, thanks to "creates")
 
-    -- { cmd = "git clone https://github.com/gretagen/house-handlers",
-    --   wd = "/home/alice",
-    --   creates = "/home/alice/house-handlers" },
+     { cmd = "git clone https://github.com/gretagen/house-handlers",
+       wd = "/home/alice",
+       creates = "/home/alice/house-handlers" },
 
     -- Example: unconditional command
 
-    -- "echo hello",
+     "echo hello",
   },
 }
 ```
 
 ### Keys of the house nacelle
 
-A house only declares four things :
+As you may have seen, the house only declares four things :
 
 - ```edit``` (table) : files, written out exactly as you write them. This is where your dotfiles go — map a destination path to its content :
   ```lua
