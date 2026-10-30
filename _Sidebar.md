@@ -18,4 +18,7 @@
 - [[Subspaces and Merging]]
 - [[Init swapping]]
 
-
+# Contributing and Development
+- [[Package writing]]
+- [[Source code]]
+- [[AI policy]]
