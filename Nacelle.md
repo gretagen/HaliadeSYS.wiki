@@ -1,3 +1,5 @@
+<img src="img/nacelle-comparison.png" alt="nacelle system and house config side by side" width="1000">
+
 The Nacelle is the declarative system of Haliade, it allows you to configure your Haliade system(s) in a simple, yet powerful manner and allows reproducible system builds, and cleaner environment management.
 
 Even though the system can be used imperatively, it is recommended to use Haliade the intended way, which is declaratively.
