@@ -8,8 +8,8 @@ Even though the system can be used imperatively, it is recommended to use Haliad
 
 The nacelle has 2 categories : 
 
-- system
-- house
+- ```system```
+- ```house```
 
 The system nacelle allows you to configure these things by default :
 
