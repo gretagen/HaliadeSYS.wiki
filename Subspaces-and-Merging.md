@@ -43,7 +43,7 @@ Commands:
 ```
  You can enter a subspace with subspace-enter 
 You can run commands directly inside a subspace without entering it using ```subspace-run``` You can sync subspaces with 
-```subspace-sync```, and you can merge subspace-packages with subspace-merge (see below)
+```subspace-sync```, and you can merge packages from a subspace with ```subspace-merge``` (see below)
 
 You can declare what subspaces you want installed and what is included in each of them inside the
 system nacelle (see https://github.com/gretagen/HaliadeSYS/wiki/Nacelle)
