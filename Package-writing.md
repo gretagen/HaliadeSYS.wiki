@@ -1,3 +1,4 @@
+<img src="img/banner/packages.jpg" alt="WRITE PACKAGES" width="1000">
 This is how packages for **ZETA** get made on HaliadeSYS: the recipe, the
 toolchain, the rules the packager enforces for you, and the flow from
 "upstream released something" to "installed on the system".
