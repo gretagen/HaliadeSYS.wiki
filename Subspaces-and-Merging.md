@@ -27,7 +27,7 @@ The subspace feature offers you multiple tools:
 All this, by taking no extra memory usage.
 
 subspace-cli's help prompt sumnarizes how they work:
-
+```
 Usage: subspace-cli [options] <command> [args]
 
 Options:
@@ -43,8 +43,7 @@ Commands:
 Now you know how to use a subspace.
 
 You can declare what subspaces you want installed and what is included in each of them inside the
-system definition.
-
+system nacelle (see https://github.com/gretagen/HaliadeSYS/wiki/Nacelle)
 (This is basically Haliade's version of WSL, except more lightweight, and more efficient.)
 
 ## Merging
