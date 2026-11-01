@@ -1,3 +1,4 @@
+<img src="img/banner/gretagen.png" alt="haliadedevbtw" width="1000">
 
 Questions you may have about Haliade, answered by the developer itself!
 

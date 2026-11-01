@@ -23,3 +23,5 @@
 - [[Package writing]]
 - [[Source code]]
 - [[AI policy]]
+
+<img src="img/banner/chibi.png" alt="Serena Gynoid chibi" width="800">
