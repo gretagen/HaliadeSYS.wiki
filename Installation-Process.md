@@ -117,3 +117,7 @@ If you haven't changed the password, login is root, and password is root, as alw
 Now that you've installed it, you must learn how to use the OS before we proceed to set up, you'll first learn thesh, the package manager, and finally the nacelle, these is the 3 things you need to learn to survive using HaliadeSYS.
 
 If you want, you'll then learn the other features.
+
+## TO CONNECT TO THE INTERNET VIA WIRELESS / Wi-FI
+
+Use the "iwtui" command, and select your network. if it does not open, retry it again, it should, after that, type "reset" inside your terminal, however, "iwtui" should start in any terminal when you run a DE or WM, it is only a problem with the TTY.
