@@ -78,3 +78,63 @@ As always, merging provides 2 toolsets:
 
 - merged-packages-update: allows you to update packages you merged
 - subspace-merge: allows you to merge packages from a subspace.
+
+
+The subspace-merge help summarizes this:
+```
+Usage: subspace-merge [options] <distro> [package]
+
+Merge packages from a subspace onto the host system using the distro's native
+package manager, running against the host root.
+
+Commands:
+  subspace-merge <distro>                Merge all declared merged-<distro> packages
+  subspace-merge <distro> <package>      Merge a specific package
+  subspace-merge --list                  List all merged packages across all distros
+  subspace-merge --list <distro>         List merged packages for a specific distro
+
+Options:
+  --pass             Skip confirmation prompts (for declarative use)
+  --no-generation    Do not create a rollback generation before merging.
+                     Use when the caller already creates one (haliade-synchronize
+                     creates a 'post-sync' generation when it finishes).
+                     Also required on a non-btrfs filesystem, where chronos
+                     cannot snapshot at all. Note that it removes the only
+                     thing a bad merge can be undone with.
+
+Merging is optional and experimental. Prefer a native Haliade package wherever
+one exists. A merge can replace host files and break the system, so
+overwriting existing files is permitted and a rollback generation is taken
+first unless --no-generation is given.
+
+Supported distros: Arch, Debian, Fedora, OpenSUSe, Void
+Musl distros (Alpine) cannot be merged.
+
+Same thing for merged-packages-update:
+
+Usage: merged-packages-update [options] <distro|all>
+
+Update the packages that were merged onto the host from subspaced distros, by
+running each distro's package manager against the host root. Nothing is
+installed into the subspace.
+
+Commands:
+  merged-packages-update <distro>    Update merged packages from one distro
+  merged-packages-update all         Update merged packages from every
+                                     installed subspace
+
+Options:
+  --pass             Skip the confirmation prompt (for declarative use)
+  --no-generation    Do not create a rollback generation before updating.
+                     Required on a non-btrfs filesystem, where chronos
+                     cannot snapshot at all. Also use when the caller
+                     already creates its own generation.
+
+Merging is optional and experimental. Prefer a native Haliade package wherever
+one exists. Updating can replace host libraries and break the system, which is
+why a rollback generation is taken first unless --no-generation is given.
+```
+
+You can also declare packages you want to merge and from which distro within the system nacelle (see https://github.com/gretagen/HaliadeSYS/wiki/Nacelle).
+
+Now you know how merging pretty much works and why it's a fun feature despite it being destructive.
