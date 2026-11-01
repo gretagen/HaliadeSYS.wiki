@@ -4,7 +4,7 @@ After installation, you must update your kernel by compiling it yourself.
 
 Lucky you though, you don't have to manually fetch a kernel to compile, genkernel does it for you.
 
-Genkernel is a command automates the process of building a linux kernel from an
+Genkernel is a command that automates the process of building a linux kernel from an
 upstream official source (https://kernel.org/), and then switches you to it automatically, so after a reboot, you'll
 be on the latest official kernel, with all of your drivers and modules and whatnot.
 
