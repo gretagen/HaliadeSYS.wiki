@@ -7,6 +7,26 @@ When I was a bit younger, I had written and created a roblox game called "Toolbo
 
 Having learned Luau at that time, I've told myself learning Lua wouldn't be that hard to understand if I knew Luau, in which I was right, since then, Lua has been one of my favorite programming languages.
 
+## Will Haliade get a graphical install?
+
+No, probably not, even if it'll make the OS accessible.
+I believe that if you want to use Haliade, you have to understand it, and how everything works together. And I personally a one click install would render people clueless about how the OS works, and I would hate that, Imagine some random issue about "how do I launch a desktop environment?" "How do I install packages?" Which is exactly what I am trying to avoid.
+PS : The install is 2 commands, if you can't read documentation and do 2 commands, Haliade is not for you.
+
+## Will Haliade get a musl edition?
+
+No, Haliade is mostly maintained by a single person, maintained 2 packages repositories is too much work for a single person, if people want, they can bootstrap their own musl haliade system by maintaining a custom repo, because I won't be the one to do it.
+
+## Was Haliade vibecoded?
+
+No, but I did use AI assistance in :
+
+- Package maintenance (as I was mostly solo for them)
+- Troubleshooting complex and critical bugs
+- Documentation of it's code (for contributors)
+
+Otherwise so, all of Haliade's code was written by hand and is understood.
+
 ## What made you create Haliade?
 
 After a few months of mindless development and silly programs, I've then discovered Linux, I've settled with it and learned to love it, I've started my linux journey with arch, few months in and I had already started getting bored of it, and having realized Linux was open source and other people were creating their own distributions of it, I've had a concept of my own Linux distro, which was called ZeluxOS.
@@ -39,12 +59,5 @@ Along the way, the project got renamed to HaliadeSYS to better adapt with the lo
 
 Now we have Haliade the intended way!
 
-## Was Haliade vibecoded?
+If you are more questions, feel free to ask them on the discord at https://discord.gg/SyFM6CcHKa
 
-No, but I did use AI assistance in :
-
-- Package maintenance (as I was mostly solo for them)
-- Troubleshooting critical bugs
-- Code documentation
-
-Otherwise so, all of Haliade's code was written by hand and is understood.
