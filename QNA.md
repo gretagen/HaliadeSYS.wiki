@@ -10,7 +10,7 @@ Having learned Luau at that time, I've told myself learning Lua wouldn't be that
 ## Will Haliade get a graphical install?
 
 No, probably not, even if it'll make the OS accessible.
-I believe that if you want to use Haliade, you have to understand it, and how everything works together. And I personally a one click install would render people clueless about how the OS works, and I would hate that, Imagine some random issue about "how do I launch a desktop environment?" "How do I install packages?" Which is exactly what I am trying to avoid.
+I believe that if you want to use Haliade, you have to understand it, and how everything works together. And I personally think a one click install would render people clueless about how the OS works, and I would hate that, Imagine some random issue about "how do I launch a desktop environment?" "How do I install packages?" Which is exactly what I am trying to avoid.
 PS : The install is 2 commands, if you can't read documentation and do 2 commands, Haliade is not for you.
 
 ## Will Haliade get a musl edition?
