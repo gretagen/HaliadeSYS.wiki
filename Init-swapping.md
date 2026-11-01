@@ -2,15 +2,16 @@ HaliadeSYS allows you to swap PID 1, which is your init system, and the first th
 
 The init system is what manages ALL of your services. (See https://fr.wikipedia.org/wiki/Init)
 
-On Haliade, the default init is OpenRC.
-But iniswap includes 4 more inits, including :+1: 
+On Haliade, the default init is OpenRC, But haliade supports 4 more inits, including :
 
 - systemd
 - runit
 - dinit
 - GNU shepherd
 
-But like I said before, swapping the init system inside Haliade is possible using the ```iniswap``` command
+Swapping the init system inside Haliade is possible using the ```iniswap``` command
+On Haliade, the default init is OpenRC.
+But iniswap includes 4 more inits, including :+1: 
 
 iniswap allows you to swap from OpenRC to Runit, from Runit to Dinit, from Dinit to Openrc and so on>
 When swapping, the past init and it's services are kept so you can swap back and forth seamlessly.
