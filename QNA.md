@@ -15,7 +15,7 @@ PS : The install is 2 commands, if you can't read documentation and do 2 command
 
 ## Will Haliade get a musl edition?
 
-No, Haliade is mostly maintained by a single person, maintained 2 packages repositories is too much work for a single person, if people want, they can bootstrap their own musl haliade system by maintaining a custom repo, because I won't be the one to do it.
+No, Haliade is mostly maintained by a single person, maintaining 2 packages repositories is too much work for a single person, if people want, they can bootstrap their own musl haliade system by maintaining a custom repo, because I won't be the one to do it.
 
 ## Was Haliade vibecoded?
 
