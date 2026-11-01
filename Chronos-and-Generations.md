@@ -66,7 +66,7 @@ chronos rollback 3
 
 This is the one part of chronos that isn't obvious, so it's worth explaining.
 
-You can't delete a btrfs subvolume while it's mounted, and you're booted from ```@```, which is exactly the one you'd want to replace. So a normal rollback happens in two stages :
+You can't delete a btrfs subvolume (This is why zstrappa forces btrfs!!!!!!) while it's mounted, and you're booted from ```@```, which is exactly the one you'd want to replace. So a normal rollback happens in two stages :
 
 1. ```chronos rollback N``` copies generation ```N``` into ```@.next``` and points the default boot entry at it. Nothing on your live root is touched yet.
 2. You reboot. You're now running on the rolled-back ```@.next```.
