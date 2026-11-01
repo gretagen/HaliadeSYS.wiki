@@ -10,10 +10,8 @@ On Haliade, the default init is OpenRC, But haliade supports 4 more inits, inclu
 - GNU shepherd
 
 Swapping the init system inside Haliade is possible using the ```iniswap``` command
-On Haliade, the default init is OpenRC.
-But iniswap includes 4 more inits, including :+1: 
 
-iniswap allows you to swap from OpenRC to Runit, from Runit to Dinit, from Dinit to Openrc and so on>
+iniswap allows you to swap from OpenRC to Runit, from Runit to Dinit, from Dinit to Openrc and so on.
 When swapping, the past init and it's services are kept so you can swap back and forth seamlessly.
 
 Init swapping is also the reason most zeta packages are "init-agnostic" and do not provide service files, so that means you'll have to learn to write services for your init of choice.
