@@ -4,9 +4,11 @@
 - [[Home]]
 - [[QNA]]
 
-# Installation and setup
+# Deploying HaliadeSYS
 - [[Acquiring HaliadeSYS]]
 - [[Installation Process]]
+- [[Deploying a container]]
+- [[Building a custom Haliade system]]
 
 # Important stuff
 - [[TheSH]]
@@ -14,6 +16,7 @@
 - [[Nacelle]]
 - [[Chronos and Generations]]
 - [[Kernel updating]]
+- [[Tower]]
 
 # Other features
 - [[Subspaces and Merging]]
