@@ -1,7 +1,7 @@
 # "Every Wind Turbine needs a tower to function"
 -# Gretagen, 2026
 
-The foundation is what is used to build and deploy Haliade systems, it ships <3 tools
+The foundation is what is used to build and deploy Haliade systems, it ships 3 tools
 
 - ``tower``
 - ``yaw``
