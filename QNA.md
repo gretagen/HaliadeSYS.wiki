@@ -20,13 +20,14 @@ No, Haliade is mostly maintained by a single person, maintaining 2 packages repo
 
 ## Was Haliade vibecoded?
 
-No, but I did use AI assistance in :
+No, however it contains AI-assisted code in the following :
 
 - Package maintenance (as I was mostly solo for them)
 - Troubleshooting complex and critical bugs
 - Documentation of it's code (for contributors)
+- enhancing and implementing some features
 
-Otherwise so, all of Haliade's code was written by hand and is understood.
+Otherwise so, most of Haliade's code, architecture, and design is human-made and any single AI code line is checked and verified.
 
 ## What made you create Haliade?
 
