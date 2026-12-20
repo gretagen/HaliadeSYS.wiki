@@ -142,8 +142,8 @@ return {
   },
 
   -- packages
-  ["packages-haliade"]  = { "git", "vim", "firefox" },
-  ["packages-isolated"] = { "discord" },
+  ["constructs-haliade"]  = { "git", "vim", "firefox" },
+  ["constructs-isolated"] = { "discord" },
 
   -- subspaces (see the Subspaces and Merging page)
   subspaces       = { "debian", "arch" },
